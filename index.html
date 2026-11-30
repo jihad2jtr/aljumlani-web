@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسار · الجملاني — تحميل تطبيق العملاء</title>
+  <meta name="description" content="حمّل تطبيق مسار (الجملاني لتوزيع إكسسوارات الهواتف) المخصص للعملاء وأصحاب المحلات لتصفح مخزون سيارة التوزيع وإرسال طلبات الفواتير مباشرة." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand">
+        <img src="./assets/logo.png" alt="شعار مسار الجملاني" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">مسار · الجملاني</span>
+          <span class="brand-sub">بوابة تحميل تطبيق العملاء</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="التنقل الرئيسي">
+        <a href="#overview" class="nav-link">لمحة عن التطبيق</a>
+        <a href="#customer-page" class="nav-link">صفحة العميل</a>
+        <a href="#download" class="nav-link">التحميل والتثبيت</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="تبديل المظهر"></button>
+        <a href="#download" class="btn btn-primary btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>تحميل التطبيق</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge">
+            <span class="badge-dot"></span>
+            <span id="apkBadgeVersion">الإصدار 1.0.0 · Android APK</span>
+          </div>
+
+          <h1 class="hero-title">
+            تطبيق <span class="accent">مسار</span> للعملاء — اطلب مخزون سيارة التوزيع مباشرة
+          </h1>
+
+          <p class="hero-desc">
+            تطبيق خاص بمحلات وعملاء شركة الجملاني لإكسسوارات الهواتف. تصفّح المنتجات المتوفرة فعلياً في سيارة الموزع على خطك، كوّن سلتك، وأرسل طلب إنشاء الفاتورة بضغطة واحدة.
+          </p>
+
+          <div class="hero-cta">
+            <a data-apk-link href="./apk/masar-aljumlani-v1.0.0.apk" download="masar-aljumlani-v1.0.0.apk" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="heroDownloadSize">تحميل التطبيق (82.1 MB)</span>
+            </a>
+
+            <a href="#customer-page" class="btn btn-secondary">
+              <span>تعرّف على صفحة العميل</span>
+            </a>
+          </div>
+
+          <div class="hero-facts">
+            <div class="fact-item">
+              <div class="fact-value">مخزون لحظي</div>
+              <div class="fact-label">مرتبط بسيارة خط التوزيع</div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-value">طلب مباشر</div>
+              <div class="fact-label">إنشاء فاتورة من السلة</div>
+            </div>
+            <div class="fact-item">
+              <div class="fact-value">تعديل وإلغاء</div>
+              <div class="fact-label">مرونة كاملة قبل القبول</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live Phone Mockup: Customer Page Only -->
+        <div class="phone-stage">
+          <div class="phone-hint">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 20h9" />
+              <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+            </svg>
+            <span>معاينة تفاعلية حية لصفحة العميل (جرّب البحث، الإضافة، وتبويب طلباتي)</span>
+          </div>
+
+          <div class="phone-frame" aria-label="معاينة تطبيق مسار - صفحة العميل">
+            <div class="phone-topbar">
+              <span class="phone-shop-title">متجر الأمل للإكسسوارات</span>
+              <span class="phone-notif" title="الإشعارات">
+                <span class="phone-notif-dot"></span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+              </span>
+            </div>
+
+            <div id="phoneBody" class="phone-body"></div>
+
+            <button id="phoneFab" class="phone-fab hidden" type="button"></button>
+
+            <div class="phone-bottom-bar">
+              <button id="tabStore" class="dock-item active" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                <span>المتجر</span>
+              </button>
+              <button id="tabRequests" class="dock-item" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <line x1="16" y1="13" x2="8" y2="13" />
+                  <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+                <span>طلباتي</span>
+              </button>
+            </div>
+
+            <!-- Product Full-Screen Preview Modal -->
+            <div id="productModal" class="phone-modal" role="dialog" aria-modal="true">
+              <div class="phone-modal-card">
+                <div class="phone-modal-img">
+                  <img id="pmImg" src="" alt="" />
+                </div>
+                <h3 id="pmTitle" class="phone-modal-title"></h3>
+                <p id="pmDesc" class="phone-modal-desc"></p>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:0.84rem;">
+                  <strong id="pmPrice" style="color:var(--primary);"></strong>
+                  <span id="pmStock" style="color:var(--success); font-weight:600;"></span>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button id="pmAdd" class="btn btn-primary btn-sm" style="flex:1;" type="button">إضافة للسلة</button>
+                  <button id="pmClose" class="btn btn-secondary btn-sm" type="button">إغلاق</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Confirm Order Modal -->
+            <div id="orderModal" class="phone-modal" role="dialog" aria-modal="true">
+              <div class="phone-modal-card">
+                <h3 class="phone-modal-title">تأكيد طلب إنشاء فاتورة</h3>
+                <p class="phone-modal-desc">سيتم إرسال الطلب مباشرة إلى الموزع المسؤول عن خط محلك.</p>
+                <input id="omNotes" class="phone-search" style="width:100%; margin-bottom:12px;" type="text" placeholder="ملاحظات للموزع (اختياري)" />
+                <div style="display:flex; gap:8px;">
+                  <button id="omConfirm" class="btn btn-primary btn-sm" style="flex:1;" type="button">إرسال الطلب للموزع</button>
+                  <button id="omCancel" class="btn btn-secondary btn-sm" type="button">إلغاء</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App Overview Section -->
+    <section id="overview" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">لمحة عن التطبيق</div>
+          <h2 class="section-title">مصمم ليربط محلك بسيارة التوزيع بوضوح وسرعة</h2>
+          <p class="section-desc">
+            يعرض تطبيق مسار للعميل المنتجات المتوفرة فعلياً داخل سيارة الموزع المخصصة لخطه، لتتمكن من إرسال طلبات الفواتير قبل وصول السيارة أو أثناء وجودها.
+          </p>
+        </div>
+
+        <div class="cards-3">
+          <article class="info-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="1" y="3" width="15" height="13" rx="2" />
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
+            <h3 class="card-title">مخزون السيارة الفعلي</h3>
+            <p class="card-text">
+              بمجرد تفعيل خط التوزيع، تظهر لك جميع المنتجات والكميات المتوفرة داخل السيارة بالأسعار المعتمدة دون الحاجة للاستفسار الهاتفي.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+              </svg>
+            </div>
+            <h3 class="card-title">طلب إنشاء فاتورة فوري</h3>
+            <p class="card-text">
+              حدّد الكميات المطلوبة مع حساب تلقائي للإجمالي، وأضف ملاحظاتك للموزع ليتم تجهيز فاتورتك فورياً.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+                <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+              </svg>
+            </div>
+            <h3 class="card-title">إشعارات وتحديثات فورية</h3>
+            <p class="card-text">
+              استقبل تنبيهات مباشرة عند بدء رحلة خط التوزيع أو عند قبول طلب الفاتورة من قبل الموزع.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Page Features Section -->
+    <section id="customer-page" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">صفحة العميل</div>
+          <h2 class="section-title">كل ما يحتاجه العميل في تبويبين واضحين: المتجر وطلباتي</h2>
+          <p class="section-desc">
+            واجهة مخصصة للعميل فقط، خالية من التعقيد، تدعم الوضع الفاتح والداكن وتسهّل عملية الطلب من الخطوة الأولى حتى الاعتماد.
+          </p>
+        </div>
+
+        <div class="cards-2">
+          <article class="info-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <h3 class="card-title">بحث سريع وتصنيف حسب الفئة</h3>
+            <p class="card-text">
+              ابحث باسم المنتج أو وصفه أو رمزه، وفلتر المنتجات حسب الفئة مع إمكانية التبديل بين عرض الشبكة وعرض القائمة.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M15 3h6v6" />
+                <path d="M9 21H3v-6" />
+                <path d="M21 3l-7 7" />
+                <path d="M3 21l7-7" />
+              </svg>
+            </div>
+            <h3 class="card-title">معاينة كاملة للمنتج</h3>
+            <p class="card-text">
+              افتح أي منتج بملء الشاشة لمعاينة صورته بوضوح أو عرضه ثلاثي الأبعاد إن توفر، مع تفاصيل السعر والكمية المتبقية في السيارة.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <h3 class="card-title">تحقق ذكي من الكمية المتوفرة</h3>
+            <p class="card-text">
+              يمنعك التطبيق تلقائياً من طلب كمية تتجاوز المخزون المتاح في السيارة، ويعرض الإجمالي المالي لحظياً في زر الطلب العائم.
+            </p>
+          </article>
+
+          <article class="info-card">
+            <div class="card-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+              </svg>
+            </div>
+            <h3 class="card-title">إدارة الطلبات في «طلباتي»</h3>
+            <p class="card-text">
+              راجع سجل طلباتك وحالة كل طلب (قيد الانتظار، مقبول، مرفوض)، وعدّل الكميات أو ألغِ الطلب بكل سهولة قبل اعتماده.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Section -->
+    <section id="download" class="section section-alt">
+      <div class="container">
+        <div class="download-box">
+          <div>
+            <h2 class="download-title">حمّل تطبيق مسار الآن</h2>
+            <p class="download-sub">
+              ثبّت النسخة الرسمية (APK) على هاتفك الأندرويد وابدأ بطلب منتجات الجملاني مباشرة من سيارة التوزيع.
+            </p>
+
+            <a data-apk-link href="./apk/masar-aljumlani-v1.0.0.apk" download="masar-aljumlani-v1.0.0.apk" class="btn btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>تنزيل ملف APK المباشر</span>
+            </a>
+
+            <div class="download-meta">
+              <span>الإصدار: <strong id="apkVersionText">1.0.0</strong></span>
+              <span>الحجم: <strong id="apkSizeText">82.1 MB</strong></span>
+              <span>النظام: <strong>Android 8.0+</strong></span>
+            </div>
+          </div>
+
+          <div class="steps-box">
+            <h3 class="steps-title">خطوات التثبيت السريعة</h3>
+            <div class="step-row">
+              <span class="step-num">1</span>
+              <span>اضغط على زر «تنزيل ملف APK المباشر» لحفظ التطبيق على جهازك.</span>
+            </div>
+            <div class="step-row">
+              <span class="step-num">2</span>
+              <span>افتح الملف واسمح بتثبيت التطبيقات من هذا المصدر عند الطلب.</span>
+            </div>
+            <div class="step-row">
+              <span class="step-num">3</span>
+              <span>سجّل الدخول بحساب محلك المعتمد لتظهر لك صفحة العميل مباشرة.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>مسار — الجملاني لتوزيع إكسسوارات الهواتف</span>
+      <a href="#top" style="color:var(--primary); font-weight:600;">العودة للأعلى</a>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>

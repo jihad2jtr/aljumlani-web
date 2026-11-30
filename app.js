@@ -87,11 +87,14 @@
   // Theme
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('masar-web-theme') || 'light';
+  const savedTheme =
+    localStorage.getItem('aljumlani-web-theme') || localStorage.getItem('masar-web-theme') || 'light';
   root.setAttribute('data-theme', savedTheme);
 
   const updateThemeIcon = () => {
     const isDark = root.getAttribute('data-theme') === 'dark';
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0A0F1A' : '#F2680C');
     if (themeBtn) {
       themeBtn.setAttribute('aria-label', isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
       themeBtn.innerHTML = isDark
@@ -104,7 +107,7 @@
   themeBtn?.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('masar-web-theme', next);
+    localStorage.setItem('aljumlani-web-theme', next);
     updateThemeIcon();
   });
 
@@ -449,12 +452,59 @@
       const verEl = document.getElementById('apkVersionText');
       if (verEl && version) verEl.textContent = version;
 
+      const verFooterEl = document.getElementById('apkVersionTextFooter');
+      if (verFooterEl && version) verFooterEl.textContent = version;
+
       const sizeEl = document.getElementById('apkSizeText');
       if (sizeEl && sizeMb) sizeEl.textContent = sizeMb;
     } catch {
       // Keep static fallback link in index.html
     }
   };
+
+  // Navbar elevation, mobile menu, scroll reveal, footer year
+  const navbar = document.getElementById('navbar');
+  const onScroll = () => navbar?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const menuToggle = document.getElementById('menuToggle');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const closeMenu = () => {
+    mobileMenu?.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+    menuToggle?.setAttribute('aria-label', 'فتح القائمة');
+  };
+  menuToggle?.addEventListener('click', () => {
+    const isOpen = mobileMenu?.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(!!isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'إغلاق القائمة' : 'فتح القائمة');
+  });
+  mobileMenu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 980) closeMenu();
+  });
+
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            io.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  const yearEl = document.getElementById('year');
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   renderPhone();
   resolveLatestApk();

@@ -6,7 +6,7 @@
       category: 'كابلات',
       price: 45000,
       stock: 24,
-      img: './assets/products/01_JB009_product.png',
+      img: '/app/assets/products/01_JB009_product.png',
       desc: 'كابل شحن ونقل بيانات عالي التحمل بطول 1.2 متر مع دعم الشحن السريع.',
     },
     {
@@ -15,7 +15,7 @@
       category: 'شواحن',
       price: 115000,
       stock: 15,
-      img: './assets/products/02_JB010_product.png',
+      img: '/app/assets/products/02_JB010_product.png',
       desc: 'رأس شاحن جداري بمنفذ Type-C يدعم الشحن السريع وحماية من ارتفاع الحرارة.',
     },
     {
@@ -24,7 +24,7 @@
       category: 'سماعات',
       price: 65000,
       stock: 18,
-      img: './assets/products/03_JB135_product.png',
+      img: '/app/assets/products/03_JB135_product.png',
       desc: 'سماعة أذن بصوت واضح وعزل ضجيج مناسب للمكالمات والاستخدام اليومي.',
     },
     {
@@ -33,7 +33,7 @@
       category: 'كابلات',
       price: 52000,
       stock: 30,
-      img: './assets/products/04_JB160_product.png',
+      img: '/app/assets/products/04_JB160_product.png',
       desc: 'كابل متوافق مع أجهزة آيفون لشحن مستقر وسريع.',
     },
     {
@@ -42,7 +42,7 @@
       category: 'سماعات',
       price: 210000,
       stock: 9,
-      img: './assets/products/05_JB151_product.png',
+      img: '/app/assets/products/05_JB151_product.png',
       desc: 'سماعة لاسلكية ببطارية تدوم طويلاً وعلبة شحن مدمجة.',
     },
     {
@@ -51,7 +51,7 @@
       category: 'حماية',
       price: 25000,
       stock: 40,
-      img: './assets/products/06_JB127_product.png',
+      img: '/app/assets/products/06_JB127_product.png',
       desc: 'زجاج حماية مقاوم للخدوش والصدمات مع وضوح كامل للشاشة.',
     },
   ];
@@ -399,7 +399,7 @@
     showToast('تم إرسال طلب إنشاء الفاتورة إلى الموزع بنجاح');
   });
 
-  // Resolve the latest APK file inside ./apk/ via GitHub Contents API when hosted over HTTP(S)
+  // Resolve the latest APK file inside ../apk/ via GitHub Contents API when hosted over HTTP(S)
   const parseVersionParts = (filename) => {
     const match = filename.match(/(\d+(?:\.\d+)+)/);
     return match ? match[1].split('.').map(Number) : [];
@@ -430,7 +430,7 @@
 
       if (!apks.length) return;
       const latest = apks[0];
-      const href = `./apk/${encodeURIComponent(latest.name)}`;
+      const href = `/apk/${encodeURIComponent(latest.name)}`;
 
       document.querySelectorAll('[data-apk-link]').forEach((el) => {
         el.setAttribute('href', href);

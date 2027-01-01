@@ -1,21 +1,18 @@
 (() => {
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
-  const savedTheme =
-    localStorage.getItem('aljumlani-web-theme') ||
-    localStorage.getItem('masar-web-theme') ||
-    'light';
+  const savedTheme = localStorage.getItem('aljumlani-web-theme-v2') || 'dark';
   root.setAttribute('data-theme', savedTheme);
 
   const updateThemeIcon = () => {
     const isDark = root.getAttribute('data-theme') === 'dark';
     const metaTheme = document.querySelector('meta[name="theme-color"]');
-    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#0F172A' : '#F97316');
+    if (metaTheme) metaTheme.setAttribute('content', isDark ? '#080A0F' : '#FAF8F5');
     if (themeBtn) {
       themeBtn.setAttribute('aria-label', isDark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الداكن');
       themeBtn.innerHTML = isDark
-        ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
-        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
+        ? '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>'
+        : '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     }
   };
   updateThemeIcon();
@@ -23,7 +20,7 @@
   themeBtn?.addEventListener('click', () => {
     const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('aljumlani-web-theme', next);
+    localStorage.setItem('aljumlani-web-theme-v2', next);
     updateThemeIcon();
   });
 
@@ -51,7 +48,7 @@
     }
   });
 
-  // Resolve latest Masar APK from GitHub repository contents (masar-aljumlani-*.apk only)
+  // Resolve latest Masar APK from GitHub repository contents (masar*.apk only)
   const parseVersionParts = (filename) => {
     const match = filename.match(/(\d+(?:\.\d+)+)/);
     return match ? match[1].split('.').map(Number) : [];
@@ -100,23 +97,20 @@
           ? `${(latest.size / (1024 * 1024)).toFixed(1)} MB`
           : null;
 
+      const setText = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
       if (version) {
-        const setText = (id, txt) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = txt;
-        };
-        setText('apkBadgeVersion', `الإصدار ${version} · نسخة APK رسمية للأندرويد`);
+        setText('apkBadgeVersion', `الإصدار الرسمي ${version} · Android APK`);
         setText('apkVersionText', version);
         setText('cardVersionText', version);
         setText('apkVersionTextFooter', version);
       }
 
       if (sizeMb) {
-        const setText = (id, txt) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = txt;
-        };
-        setText('heroDownloadSize', `تحميل التطبيق (${sizeMb})`);
+        setText('heroDownloadSize', `تحميل التطبيق الرسمي (${sizeMb})`);
         setText('apkSizeText', sizeMb);
         setText('cardSizeText', sizeMb);
         setText('apkSizeTextFooter', sizeMb);
@@ -126,12 +120,7 @@
     }
   };
 
-  // Navbar scroll shadow & mobile menu
-  const navbar = document.getElementById('navbar');
-  const onScroll = () => navbar?.classList.toggle('scrolled', window.scrollY > 8);
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
+  // Mobile menu
   const menuToggle = document.getElementById('menuToggle');
   const mobileMenu = document.getElementById('mobileMenu');
   const closeMenu = () => {
@@ -161,7 +150,7 @@
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
     revealEls.forEach((el) => io.observe(el));
   } else {

@@ -116,7 +116,7 @@
         setText('apkSizeTextFooter', sizeMb);
       }
     } catch {
-      // Keep static v1.2.24 fallback links in HTML
+      // Keep static v1.2.25 fallback links in HTML
     }
   };
 
